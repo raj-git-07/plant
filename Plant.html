@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenAura Plants</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5fff7;
+      color: #1e3d2f;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #15803d;
+    }
+
+    nav a {
+      margin-left: 25px;
+      text-decoration: none;
+      color: #1e3d2f;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #16a34a;
+    }
+
+    .hero {
+      min-height: 90vh;
+      padding: 70px 8%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: center;
+      gap: 40px;
+      background: linear-gradient(135deg, #dcfce7, #f0fdf4);
+    }
+
+    .hero h1 {
+      font-size: 60px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #16a34a;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      color: #466156;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      background: #16a34a;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(22,163,74,0.3);
+    }
+
+    .btn:hover {
+      background: #15803d;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 30px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 25px;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .title h2 {
+      font-size: 40px;
+      color: #14532d;
+    }
+
+    .title p {
+      color: #64746b;
+      margin-top: 10px;
+    }
+
+    .features,
+    .products,
+    .services,
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .box,
+    .product,
+    .review {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .box:hover,
+    .product:hover,
+    .review:hover {
+      transform: translateY(-10px);
+    }
+
+    .box h3,
+    .product h3 {
+      margin: 15px 0 10px;
+      color: #166534;
+    }
+
+    .icon {
+      font-size: 40px;
+    }
+
+    .product img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #16a34a;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #dcfce7;
+      color: #166534;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 30px;
+    }
+
+    .about h2 {
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      line-height: 1.8;
+      color: #50645a;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+      background: #14532d;
+      color: white;
+      border-radius: 30px;
+      padding: 40px;
+    }
+
+    .stats h3 {
+      font-size: 35px;
+    }
+
+    .newsletter {
+      text-align: center;
+      background: linear-gradient(135deg, #14532d, #16a34a);
+      color: white;
+      border-radius: 35px;
+      padding: 60px 20px;
+    }
+
+    .newsletter h2 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .newsletter input {
+      margin-top: 25px;
+      padding: 16px;
+      width: 320px;
+      max-width: 90%;
+      border: none;
+      border-radius: 30px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 16px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #facc15;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    footer {
+      background: #052e16;
+      color: white;
+      padding: 50px 8%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    footer h3 {
+      margin-bottom: 15px;
+      color: #86efac;
+    }
+
+    footer p,
+    footer a {
+      color: #d1fae5;
+      display: block;
+      margin-bottom: 10px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 850px) {
+      .hero,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .newsletter button {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🌿 GreenAura</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#plants">Plants</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Bring Nature <span>Inside Your Home</span></h1>
+      <p>
+        Buy premium indoor, outdoor, air-purifying and decorative plants with
+        worldwide delivery, expert care guidance, eco packaging and guaranteed freshness.
+      </p>
+      <a href="#plants" class="btn">Shop Plants</a>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=80" alt="Plants">
+    </div>
+  </section>
+
+  <section>
+    <div class="title">
+      <h2>Why Choose GreenAura?</h2>
+      <p>Global quality plants with professional care support</p>
+    </div>
+
+    <div class="features">
+      <div class="box">
+        <div class="icon">🚚</div>
+        <h3>Worldwide Delivery</h3>
+        <p>Fast and safe plant delivery with protective eco-friendly packaging.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🌱</div>
+        <h3>Fresh Plants</h3>
+        <p>Every plant is handpicked, healthy and quality checked before shipping.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">💧</div>
+        <h3>Care Guide</h3>
+        <p>Get watering, sunlight and fertilizer instructions with every plant.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🛡️</div>
+        <h3>Plant Guarantee</h3>
+        <p>Damaged plant? We offer easy replacement and customer support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="plants">
+    <div class="title">
+      <h2>Best Selling Plants</h2>
+      <p>Perfect plants for homes, offices, cafes and gifting</p>
+    </div>
+
+    <div class="products">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80">
+        <span class="tag">Indoor</span>
+        <h3>Peace Lily</h3>
+        <p>Elegant air-purifying plant for home and office.</p>
+        <div class="price">$18.99</div>
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1600411833114-5fbc88b3d264?auto=format&fit=crop&w=700&q=80">
+        <span class="tag">Low Care</span>
+        <h3>Snake Plant</h3>
+        <p>Best plant for beginners. Needs very little water.</p>
+        <div class="price">$14.99</div>
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1601985705806-5b9a71f6004f?auto=format&fit=crop&w=700&q=80">
+        <span class="tag">Premium</span>
+        <h3>Monstera</h3>
+        <p>Luxury tropical plant for modern interior decoration.</p>
+        <div class="price">$29.99</div>
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1520412099551-62b6bafeb5bb?auto=format&fit=crop&w=700&q=80">
+        <span class="tag">Gift</span>
+        <h3>Succulent Set</h3>
+        <p>Beautiful mini plants for desk, gifting and decor.</p>
+        <div class="price">$12.99</div>
+        <a href="#" class="btn">Buy Now</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80">
+      <div>
+        <h2>We Make The World Greener</h2>
+        <p>
+          GreenAura is a global plant selling brand focused on making every home,
+          workspace and city greener. We provide indoor plants, outdoor plants,
+          gardening tools, ceramic pots, organic soil and custom plant decor.
+        </p>
+        <p>
+          Our mission is to deliver healthy plants with sustainable packaging,
+          expert plant care advice and premium customer service.
+        </p>
+        <a href="#" class="btn">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stats">
+      <div>
+        <h3>50K+</h3>
+        <p>Plants Delivered</p>
+      </div>
+      <div>
+        <h3>35+</h3>
+        <p>Countries</p>
+      </div>
+      <div>
+        <h3>4.9★</h3>
+        <p>Customer Rating</p>
+      </div>
+      <div>
+        <h3>24/7</h3>
+        <p>Support</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="title">
+      <h2>Our Services</h2>
+      <p>Complete plant solutions for personal and professional spaces</p>
+    </div>
+
+    <div class="services">
+      <div class="box">
+        <div class="icon">🏡</div>
+        <h3>Home Plant Decor</h3>
+        <p>Custom plant styling for bedrooms, balconies and living rooms.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🏢</div>
+        <h3>Office Green Setup</h3>
+        <p>Premium plants for workspaces, cabins and meeting rooms.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🎁</div>
+        <h3>Plant Gifting</h3>
+        <p>Eco-friendly gifts for birthdays, weddings and corporate events.</p>
+      </div>
+
+      <div class="box">
+        <div class="icon">🪴</div>
+        <h3>Gardening Kit</h3>
+        <p>Organic soil, pots, seeds, tools and fertilizers in one place.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="title">
+      <h2>Customer Reviews</h2>
+      <p>Trusted by plant lovers worldwide</p>
+    </div>
+
+    <div class="reviews">
+      <div class="review">
+        <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+        <p>“The plant arrived fresh and beautifully packed. Perfect for my office.”</p>
+        <b>- Emma, USA</b>
+      </div>
+
+      <div class="review">
+        <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+        <p>“Amazing quality and care guide helped me keep my plant healthy.”</p>
+        <b>- Aarav, India</b>
+      </div>
+
+      <div class="review">
+        <h3>⭐ ⭐ ⭐ ⭐ ⭐</h3>
+        <p>“Best plant store experience. Fast international delivery.”</p>
+        <b>- Olivia, UK</b>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="newsletter">
+      <h2>Join Our Green Community</h2>
+      <p>Get plant care tips, offers and new arrivals every week.</p>
+      <input type="email" placeholder="Enter your email">
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div>
+      <h3>GreenAura</h3>
+      <p>Premium global plant seller for homes, offices and gifting.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#">Home</a>
+      <a href="#plants">Plants</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <p>Email: support@greenaura.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Location: Worldwide Delivery</p>
+    </div>
+
+    <div>
+      <h3>Follow Us</h3>
+      <p>Instagram | Facebook | LinkedIn</p>
+      <p>© 2026 GreenAura. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
